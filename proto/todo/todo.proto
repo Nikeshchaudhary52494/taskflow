@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package todo;
+
+option go_package = "todo-app/proto/todo";
+
+service TodoService {
+  rpc CreateTodo (CreateTodoRequest) returns (TodoResponse);
+  rpc GetTodos (GetTodosRequest) returns (PaginatedTodosResponse);
+  rpc GetTodoByID (GetTodoByIDRequest) returns (TodoResponse);
+  rpc UpdateTodo (UpdateTodoRequest) returns (TodoResponse);
+  rpc DeleteTodo (DeleteTodoRequest) returns (DeleteTodoResponse);
+}
+
+message Todo {
+  int32 id = 1;
+  string title = 2;
+  bool done = 3;
+}
+
+message CreateTodoRequest {
+  string title = 1;
+  bool done = 2;
+}
+
+message GetTodosRequest {
+  optional bool done = 1;
+  int32 page = 2;
+  int32 limit = 3;
+}
+
+message PaginatedTodosResponse {
+  repeated Todo data = 1;
+  int32 total_count = 2;
+  int32 page = 3;
+  int32 limit = 4;
+}
+
+message GetTodoByIDRequest {
+  int32 id = 1;
+}
+
+message UpdateTodoRequest {
+  int32 id = 1;
+  string title = 2;
+  bool done = 3;
+}
+
+message TodoResponse {
+  Todo todo = 1;
+}
+
+message DeleteTodoRequest {
+  int32 id = 1;
+}
+
+message DeleteTodoResponse {
+  bool success = 1;
+}
